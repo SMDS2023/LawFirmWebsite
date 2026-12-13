@@ -24,8 +24,16 @@
       // Hold the first and last frames, with a short rest at the midpoint.
       const t = p < .5 ? .5 * clamp((p - .05) / .4) : .5 + .5 * clamp((p - .55) / .4);
       scene.style.setProperty('--progress', p);
-      scene.style.setProperty('--zoom', 1.1 + t * .1);
-      scene.style.setProperty('--drift', (scene.dataset.llScene === 'zoom' ? 0 : 4 - 8*t) + '%');
+      if (scene.dataset.llScene === 'parallax') {
+        // Counter the page's motion near the middle of the viewport. Ease out
+        // before reaching the photo edges, inside the 29% overscan on each side.
+        const room = rect.height * .28;
+        const center = (innerHeight + 72 - rect.height) / 2;
+        const offset = room * Math.tanh((center - rect.top) / Math.max(1, room));
+        scene.style.setProperty('--depth-offset', offset + 'px');
+      } else {
+        scene.style.setProperty('--zoom', 1.1 + t * .1);
+      }
       if (logo) {
         const dx = box.clientWidth * .46 - logo.offsetWidth / 2;
         const dy = box.clientHeight * .45 - logo.offsetHeight / 2;
