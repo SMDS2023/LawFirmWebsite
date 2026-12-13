@@ -27,7 +27,7 @@
       if (logo) {
         const dx = box.clientWidth * .46 - logo.offsetWidth / 2;
         const dy = box.clientHeight * .45 - logo.offsetHeight / 2;
-        logo.style.transform = 'translate(' + dx*t + 'px,' + -dy*t + 'px) scale(' + (1 + t*.36) + ')';
+        logo.style.transform = 'translate(' + dx*t + 'px,' + -dy*t + 'px) scale(' + (1 + t) + ')';
       }
       if (!clip || rect.top > innerHeight * 1.5 || rect.bottom < -innerHeight/2 || clip.error) continue;
       if (!clip.hasAttribute('src')) {
