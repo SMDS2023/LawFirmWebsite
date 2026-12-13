@@ -74,6 +74,8 @@
     }
     </script>
     <link rel="agent-note" type="application/json" href="https://lotterlaw-leads.vercel.app/api/agent-note">
+<link rel="stylesheet" href="/assets/blog-media.css">
+    <script defer src="/assets/blog-media.js"></script>
 </head>
 
 <body class="bg-gray-50 text-gray-800 font-sans">
@@ -129,8 +131,11 @@
         </header>
 
         <!-- Hero Image -->
-        <figure class="my-8">
-            <img src="../../assets/blog/florida-790-10-improper-exhibition-firearm-permitless-carry-hero.jpg" alt="Night car interior seen from the passenger side. A holstered handgun rests closed on the center console beside a folded wallet. Through the rear window, soft blue and amber light glows." class="w-full rounded-lg shadow-md" width="1920" height="1080">
+        <figure data-ll-rendered data-ll-scene="parallax">
+            <div data-ll-track><div data-ll-window>
+                <img src="../../assets/blog/florida-790-10-improper-exhibition-firearm-permitless-carry-hero.jpg" alt="Night car interior seen from the passenger side. A holstered handgun rests closed on the center console beside a folded wallet. Through the rear window, soft blue and amber light glows." class="w-full rounded-lg shadow-md" width="1920" height="1080">
+                <img data-ll-logo src="/assets/Lotter-Law-logo-02.jpg" alt="" width="1784" height="544">
+            </div></div>
             <figcaption class="text-sm text-gray-500 mt-2 text-center">Carrying a gun lawfully and displaying it improperly are separate questions under Florida law.</figcaption>
         </figure>
 
@@ -166,6 +171,8 @@
             </div>
 
             <!-- Section 2 -->
+            <template data-ll-slot="talk"></template>
+<template data-ll-slot="broll"></template>
             <h2 class="text-2xl font-bold text-blue-800 mt-10 mb-4">Did Permitless Carry Make Showing a Gun Legal?</h2>
 
             <p>
@@ -232,9 +239,15 @@
 
             <!-- Section 4 -->
 
-        <aside data-blog-component="infographic" aria-labelledby="blog-infographic-title" class="my-12 overflow-hidden rounded-2xl bg-[#EFF6FF] shadow-[0_18px_45px_-30px_rgba(30,58,138,0.55)]">
-            <div class="flex items-center gap-4 bg-[#1E3A8A] px-6 py-5 text-white sm:px-8">
-                <svg aria-hidden="true" viewBox="0 0 48 48" class="h-11 w-11 shrink-0 text-blue-200" fill="none"><path d="M8 13h20M8 24h32M20 35h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m27 8 6 5-6 5M15 30l-6 5 6 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figure data-ll-slot="infographic">
+  <a href="/assets/blog/florida-790-10-improper-exhibition-firearm-permitless-carry-infographic.png"><img src="/assets/blog/florida-790-10-improper-exhibition-firearm-permitless-carry-infographic.png" loading="lazy" width="1920" height="1080" alt="Three columns distinguish lawful carry, improper exhibition and aggravated assault. Concealed carry is labeled F.S. 790.01. Open carry is labeled McDaniels and AG guidance."></a>
+  <figcaption>Open the graphic for a larger view.</figcaption>
+</figure>
+<details data-ll-comparison>
+  <summary>Read the comparison in text</summary>
+  <aside data-blog-component="infographic" aria-labelledby="blog-infographic-title" class="my-12 overflow-hidden rounded-2xl bg-white shadow-[0_18px_45px_-30px_rgba(30,58,138,0.55)]">
+            <div class="flex items-center gap-4 bg-white px-6 py-5 text-blue-900 sm:px-8">
+                <svg aria-hidden="true" viewBox="0 0 48 48" class="h-11 w-11 shrink-0 text-blue-800" fill="none"><path d="M8 13h20M8 24h32M20 35h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m27 8 6 5-6 5M15 30l-6 5 6 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <h3 id="blog-infographic-title" class="font-serif text-2xl font-bold leading-tight sm:text-3xl">Carrying a Gun vs. Improper Exhibition in Florida</h3>
             </div>
             <div class="px-6 py-7 sm:px-8">
@@ -270,6 +283,7 @@
             </dl>
             </div>
         </aside>
+</details>
 
 <h2 class="text-2xl font-bold text-blue-800 mt-10 mb-4">Improper Exhibition vs. Aggravated Assault vs. Self-Defense</h2>
 
