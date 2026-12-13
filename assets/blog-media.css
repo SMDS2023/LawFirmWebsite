@@ -12,22 +12,7 @@
   max-height: 72svh;
   border-radius: 1rem;
   background: #38383c;
-  box-shadow: 0 1px 0 #fff;
-}
-[data-ll-scene="parallax"] [data-ll-window] {
-  aspect-ratio: 16 / 7;
-  border-radius: .65rem;
-}
-/* The opening belongs to the page. Its inner edge stays put over the photo. */
-[data-ll-window]::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 1px 4px #060d1a99, inset 0 12px 26px -8px #060d1a9c,
-              inset 0 -9px 18px -10px #060d1a80;
+  box-shadow: 0 16px 34px -18px #16213780;
 }
 [data-ll-window] > :is(img,video) {
   position: absolute;
@@ -47,8 +32,7 @@
   padding: 1.2% 1.6%;
   background: white;
   border-radius: .35rem;
-  z-index: 2;
-  box-shadow: 0 3px 6px #10152326, 0 12px 26px -6px #070c19a6;
+  box-shadow: 0 2px 12px #0002;
 }
 [data-ll-scene] figcaption {
   margin: 0;
@@ -61,8 +45,7 @@
   content: "";
   position: absolute;
   inset: auto 0 0;
-  z-index: 3;
-  height: 3px;
+  height: 4px;
   background: var(--gold);
   transform: scaleX(var(--progress,1));
   transform-origin: left;
@@ -99,16 +82,10 @@
 [data-ll-slot="video"] figcaption {padding:.8rem 0; border-bottom:2px solid #aca068}
 @media (max-width: 600px) and (orientation:portrait) {
   [data-ll-window] {aspect-ratio:4/5}
-  [data-ll-scene="parallax"] [data-ll-window] {aspect-ratio:1}
 }
 @media screen and (prefers-reduced-motion:no-preference) and (min-height:480px) {
-  [data-ll-scene="zoom"] [data-ll-window] > :is(img:not([data-ll-logo]),video) {
-    transform: scale(var(--zoom,1));
-  }
-  [data-ll-scene="parallax"] [data-ll-window] > :is(img:not([data-ll-logo]),video) {
-    top: -29%;
-    height: 158%;
-    transform: translate3d(0,var(--depth-offset,0px),0);
+  [data-ll-window] > :is(img:not([data-ll-logo]),video) {
+    transform: translateY(var(--drift,0)) scale(var(--zoom,1));
   }
 }
 @media (prefers-reduced-motion:reduce), print {
@@ -122,3 +99,74 @@
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
 }
+
+/* Section windows. The page clips the stationary photograph as it passes.
+   The heading and the next paragraph keep their usual document positions. */
+[data-ll-section] {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+  scroll-margin-top: 28svh;
+  margin: clamp(2rem, 5vw, 3.25rem) calc((100% - var(--ll-page-width, 100%)) / 2) 1.5rem;
+  min-height: clamp(13rem, 34svh, 23rem);
+  padding: 2.25rem max(1.5rem, (100% - 53rem) / 2);
+  display: flex;
+  align-items: center;
+  background: #152131;
+}
+[data-ll-section] > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--ll-focus, 50%) 50%;
+  margin: 0;
+}
+[data-ll-section]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #081424df, #0d182b99 50%, #08142420 92%);
+  box-shadow: inset 0 15px 28px -15px #050e1ec9, inset 0 -15px 28px -15px #050e1e99;
+}
+[data-ll-section] > h2 {
+  margin: 0 auto;
+  width: min(100%, 53rem);
+  color: #fff;
+  font: bold clamp(1.85rem, 3.6vw, 2.8rem)/1.1 Tinos, Georgia, serif;
+  text-shadow: 0 .06em .3em #050f20a6;
+  text-wrap: balance;
+}
+[data-ll-section] h2::before {
+  content: "";
+  display: block;
+  width: 3.75rem;
+  height: 3px;
+  margin-bottom: 1.1rem;
+  background: #c4b578;
+}
+[data-ll-section] h2 > span {display: block; max-width: 25ch}
+[data-ll-section] h2 a {color: inherit; text-decoration: underline}
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  @supports (clip-path: inset(0)) {
+    [data-ll-section] > img {
+      position: fixed;
+      height: 100vh;
+      height: 100lvh;
+    }
+  }
+}
+@media (max-width: 700px) {
+  [data-ll-section]::after {background: linear-gradient(0deg, #071120d6, #08142438)}
+  [data-ll-section] {align-items: flex-end; padding-bottom: 1.75rem}
+}
+@media print {
+  [data-ll-section] {display:block; min-height:0; margin:1.5rem 0 1rem; padding:0; background:none; break-after:avoid}
+  [data-ll-section] > img, [data-ll-section]::after, [data-ll-section] h2::before {display:none}
+  [data-ll-section] h2 {color:#1e3a8a; text-shadow:none}
+}
+article .prose:has([data-ll-section]) > p + p {margin-top:.8em}
