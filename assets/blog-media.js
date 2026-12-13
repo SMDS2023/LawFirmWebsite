@@ -15,10 +15,12 @@
     frame = 0;
     if (!motion.matches) return;
     for (const {scene, box, logo, clip} of scenes) {
-      const rect = scene.getBoundingClientRect();
-      const top = parseFloat(getComputedStyle(box).top) || 0;
-      const travel = box.parentElement.offsetHeight - box.offsetHeight || 1;
-      const p = clamp((top - rect.top) / travel);
+      // Use only the distance the photo naturally travels through the viewport.
+      // The caption and article stay in normal flow, including with JS disabled.
+      const rect = box.getBoundingClientRect();
+      const start = Math.min(rect.top + scrollY, innerHeight * .6);
+      const end = Math.min(88, start * .2);
+      const p = clamp((start - rect.top) / Math.max(1, start - end));
       // Hold the first and last frames, with a short rest at the midpoint.
       const t = p < .5 ? .5 * clamp((p - .05) / .4) : .5 + .5 * clamp((p - .55) / .4);
       scene.style.setProperty('--progress', p);
@@ -47,7 +49,6 @@
     }
   }
   function updateMotion() {
-    document.documentElement.toggleAttribute('data-ll-ready', motion.matches);
     for (const {clip,logo} of scenes) {
       if (!motion.matches && logo) logo.style.removeProperty('transform');
       if (!motion.matches && clip?.hasAttribute('src')) {

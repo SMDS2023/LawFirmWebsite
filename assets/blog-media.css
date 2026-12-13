@@ -1,9 +1,8 @@
 /* Lotter Law article media. The unenhanced page always has a readable still. */
 [data-ll-scene] {
-  --rail: clamp(80px, 14svh, 144px);
   --navy: #1e3a8a;
   --gold: #aca068;
-  margin: 2rem 0;
+  margin: 2rem 0 1.25rem;
 }
 [data-ll-window] {
   position: relative;
@@ -36,7 +35,8 @@
   box-shadow: 0 2px 12px #0002;
 }
 [data-ll-scene] figcaption {
-  padding: .7rem 0 .25rem;
+  margin: 0;
+  padding: .7rem 0 0;
   color: #38383c;
   font: 400 .95rem/1.5 Inter, sans-serif;
   text-align: left;
@@ -84,8 +84,6 @@
   [data-ll-window] {aspect-ratio:4/5}
 }
 @media screen and (prefers-reduced-motion:no-preference) and (min-height:480px) {
-  [data-ll-ready] [data-ll-track]::after {content:""; display:block; height:24svh}
-  [data-ll-ready] [data-ll-window] {position:sticky; top:var(--rail)}
   [data-ll-window] > :is(img:not([data-ll-logo]),video) {
     transform: translateY(var(--drift,0)) scale(var(--zoom,1));
   }
