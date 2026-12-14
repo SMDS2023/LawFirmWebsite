@@ -35,7 +35,8 @@
       scene.style.setProperty('--progress', p);
       scene.style.setProperty('--zoom', 1.1 + t * .1);
       scene.style.setProperty('--drift', (scene.dataset.llScene === 'zoom' ? 0 : 4 - 8*t) + '%');
-      if (logo) {
+      // data-ll-logo="still" keeps the logo small in its corner.
+      if (logo && logo.dataset.llLogo !== 'still') {
         const dx = box.clientWidth * .46 - logo.offsetWidth / 2;
         const dy = box.clientHeight * .45 - logo.offsetHeight / 2;
         logo.style.transform = 'translate(' + dx*t + 'px,' + -dy*t + 'px) scale(' + (1 + t) + ')';
