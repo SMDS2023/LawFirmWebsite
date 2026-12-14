@@ -1,0 +1,172 @@
+/* Lotter Law article media. The unenhanced page always has a readable still. */
+[data-ll-scene] {
+  --navy: #1e3a8a;
+  --gold: #aca068;
+  margin: 2rem 0 1.25rem;
+}
+[data-ll-window] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: 72svh;
+  border-radius: 1rem;
+  background: #38383c;
+  box-shadow: 0 16px 34px -18px #16213780;
+}
+[data-ll-window] > :is(img,video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+[data-ll-window] > video { visibility: hidden }
+[data-ll-window] > video[data-frame] { visibility: visible }
+[data-ll-window] > img[data-ll-logo] {
+  inset: auto auto 5% 4%;
+  width: clamp(110px, 23%, 190px);
+  height: auto;
+  padding: 1.2% 1.6%;
+  background: white;
+  border-radius: .35rem;
+  box-shadow: 0 2px 12px #0002;
+}
+[data-ll-scene] figcaption {
+  margin: 0;
+  padding: .7rem 0 0;
+  color: #38383c;
+  font: 400 .95rem/1.5 Inter, sans-serif;
+  text-align: left;
+}
+[data-ll-scene] [data-ll-window]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--gold);
+  transform: scaleX(var(--progress,1));
+  transform-origin: left;
+}
+[data-ll-bars] [data-ll-fill] {
+  display: block;
+  height: .6rem;
+  background: #1e40af;
+  transform: scaleX(var(--fill,1));
+  transform-origin: left;
+}
+[data-ll-slot="infographic"] {
+  margin: 3rem 0;
+  background: white;
+  color: #38383c;
+  border: 1px solid #e5e7eb;
+  border-top: 4px solid #aca068;
+  --positive: #16a34a;
+  --warning: #dc2626;
+}
+[data-ll-slot="infographic"] :is(h3,h4,dt) {color: #1e3a8a}
+[data-ll-slot="infographic"] dd span {color: #1e40af}
+[data-ll-slot="infographic"] img {width: 100%; height: auto; margin: 0}
+[data-ll-slot="infographic"] figcaption {padding: 1rem; font-size: 1rem}
+[data-ll-slot="infographic"] a:focus-visible {outline: 3px solid #1e40af; outline-offset: -4px}
+[data-ll-brand] {display:flex; justify-content:flex-end; padding: 0 5% 4%; background:white}
+[data-ll-brand]::after {
+  content: "";
+  width: clamp(110px, 24%, 190px);
+  aspect-ratio: 1784 / 544;
+  background: url(/assets/Lotter-Law-logo-02.jpg) right bottom / contain no-repeat;
+}
+[data-ll-slot="video"] video {width:100%; max-height:75svh; background:#38383c; border-radius:.65rem}
+[data-ll-slot="video"] figcaption {padding:.8rem 0; border-bottom:2px solid #aca068}
+@media (max-width: 600px) and (orientation:portrait) {
+  [data-ll-window] {aspect-ratio:4/5}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:480px) {
+  [data-ll-window] > :is(img:not([data-ll-logo]),video) {
+    transform: translateY(var(--drift,0)) scale(var(--zoom,1));
+  }
+}
+@media (prefers-reduced-motion:reduce), print {
+  [data-ll-window] > video[data-frame] {visibility:hidden}
+  [data-ll-window] > img[data-ll-logo], [data-ll-bars] [data-ll-fill],
+  [data-ll-scene] [data-ll-window]::after {transform:none!important}
+}
+[data-ll-comparison] {margin: -2rem 0 3rem}
+[data-ll-comparison] summary {cursor:pointer; color:#1e40af; font-weight:600; padding:.6rem 0}
+[data-ll-comparison] [data-blog-component] {margin:1rem 0}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+}
+
+/* Section windows. The page clips the stationary photograph as it passes.
+   The heading and the next paragraph keep their usual document positions. */
+[data-ll-section] {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+  scroll-margin-top: 28svh;
+  margin: clamp(2rem, 5vw, 3.25rem) calc((100% - var(--ll-page-width, 100%)) / 2) 1.5rem;
+  min-height: clamp(13rem, 34svh, 23rem);
+  padding: 2.25rem max(1.5rem, (100% - 53rem) / 2);
+  display: flex;
+  align-items: center;
+  background: #152131;
+}
+[data-ll-section] > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--ll-focus, 50%) 50%;
+  margin: 0;
+}
+[data-ll-section]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #081424df, #0d182b99 50%, #08142420 92%);
+  box-shadow: inset 0 15px 28px -15px #050e1ec9, inset 0 -15px 28px -15px #050e1e99;
+}
+[data-ll-section] > h2 {
+  margin: 0 auto;
+  width: min(100%, 53rem);
+  color: #fff;
+  font: bold clamp(1.85rem, 3.6vw, 2.8rem)/1.1 Tinos, Georgia, serif;
+  text-shadow: 0 .06em .3em #050f20a6;
+  text-wrap: balance;
+}
+[data-ll-section] h2::before {
+  content: "";
+  display: block;
+  width: 3.75rem;
+  height: 3px;
+  margin-bottom: 1.1rem;
+  background: #c4b578;
+}
+[data-ll-section] h2 > span {display: block; max-width: 25ch}
+[data-ll-section] h2 a {color: inherit; text-decoration: underline}
+@media screen and (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+  @supports (clip-path: inset(0)) {
+    [data-ll-section] > img {
+      position: fixed;
+      height: 100vh;
+      height: 100lvh;
+    }
+  }
+}
+@media (max-width: 700px) {
+  [data-ll-section]::after {background: linear-gradient(0deg, #071120d6, #08142438)}
+  [data-ll-section] {align-items: flex-end; padding-bottom: 1.75rem}
+}
+@media print {
+  [data-ll-section] {display:block; min-height:0; margin:1.5rem 0 1rem; padding:0; background:none; break-after:avoid}
+  [data-ll-section] > img, [data-ll-section]::after, [data-ll-section] h2::before {display:none}
+  [data-ll-section] h2 {color:#1e3a8a; text-shadow:none}
+}
+article .prose:has([data-ll-section]) > p + p {margin-top:.8em}
