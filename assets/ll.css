@@ -38,7 +38,7 @@
 .ll [hidden] { display: none; }
 
 /* --- Call and text ------------------------------------------------------- */
-.ll-now { display: grid; grid-template-columns: auto minmax(104px, 1fr); gap: 8px; margin-top: 8px; }
+.ll-now { display: grid; grid-template-columns: auto minmax(84px, 1fr); gap: 8px; margin-top: 8px; }
 .ll a.ll-b, .ll button.ll-send {
   display: flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 46px; padding: 0 10px; border: 2px solid var(--ll-navy); border-radius: 8px;
@@ -107,7 +107,8 @@
   .ll:not(.ll-inline) .ll-sms { margin: 8px 0 0; }
 }
 @media (min-width: 1536px) { .ll-in { max-width: 1536px; } }  /* same steps as the site's own container */
-@media (max-width: 345px) { .ll-b svg { display: none; } }
+/* The smallest phones: drop the icons and tighten the call label. */
+@media (max-width: 345px) { .ll-b svg { display: none; } .ll a.ll-b { font-size: 15px; padding: 0 6px; } }
 /* Tablets: the same stack as a phone, at a comfortable width. */
 @media (min-width: 600px) and (max-width: 1023px) {
   .ll-in { max-width: 640px; }
@@ -141,6 +142,12 @@
      top of the panel. The scrolling line stays, at the end of the page. */
   .mobile-cta-bar, .floating-cta, .ll-old-bar { display: none !important; }
   .scrolling-banner { position: static !important; }
+
+  /* Older content that was wider than a phone and made the page slide
+     sideways: page-number buttons wrap and long addresses break. */
+  #pagination-nav { flex-wrap: wrap; }
+  #pagination-nav #page-numbers { flex-wrap: wrap; justify-content: center; }
+  body { overflow-wrap: break-word; }
 
   /* A shorter header leaves room for the panel and the page title. */
   .header-logo { height: 40px !important; }

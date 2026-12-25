@@ -131,7 +131,8 @@
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      if (button.disabled) return;                       // no double sends
+      // One lead per visit to the form, however many times Send is tapped.
+      if (button.disabled || form.classList.contains('ll-sent')) return;
 
       var say = SAY[lang()];
       var name = form.elements.name.value.trim();

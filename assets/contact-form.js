@@ -257,6 +257,9 @@ document.addEventListener('alpine:init', () => {
 
         // Handle form submission
         async submitForm() {
+            // A double tap must not send the same lead twice.
+            if (this.submitting || this.showSuccess) return;
+
             // Mark all fields as touched
             Object.keys(this.touched).forEach(key => {
                 this.touched[key] = true;
@@ -285,7 +288,8 @@ document.addEventListener('alpine:init', () => {
                         email: this.formData.email,
                         message: this.formData.message,
                         caseType: this.formData.caseType,
-                        smsConsent: true,
+                        // Claim consent to text only where this form shows the consent words.
+                        smsConsent: /\bSMS\b/.test(this.$root.textContent),
                         ...trackingPayload(this)
                     })
                 });
@@ -475,6 +479,9 @@ document.addEventListener('alpine:init', () => {
         },
 
         async submitForm() {
+            // A double tap must not send the same lead twice.
+            if (this.submitting || this.showSuccess) return;
+
             Object.keys(this.touched).forEach(key => {
                 this.touched[key] = true;
             });

@@ -213,7 +213,8 @@ document.addEventListener('alpine:init', () => {
         },
         validateField(field) {
             if (field === 'firstName' || field === 'lastName') {
-                this.errors[field] = this.formData[field].trim() ? '' : 'El nombre es obligatorio';
+                this.errors[field] = this.formData[field].trim() ? '' :
+                    (field === 'lastName' ? 'El apellido es obligatorio' : 'El nombre es obligatorio');
                 return !this.errors[field];
             }
             return this['validate' + field.charAt(0).toUpperCase() + field.slice(1)]();
@@ -258,6 +259,9 @@ document.addEventListener('alpine:init', () => {
 
         // Handle form submission
         async submitForm() {
+            // A double tap must not send the same lead twice.
+            if (this.submitting || this.showSuccess) return;
+
             // Mark all fields as touched
             Object.keys(this.touched).forEach(key => {
                 this.touched[key] = true;
@@ -286,7 +290,8 @@ document.addEventListener('alpine:init', () => {
                         email: this.formData.email,
                         message: this.formData.message,
                         caseType: this.formData.caseType,
-                        smsConsent: true,
+                        // Claim consent to text only where this form shows the consent words.
+                        smsConsent: /\bSMS\b/.test(this.$root.textContent),
                         ...trackingPayload(this)
                     })
                 });
