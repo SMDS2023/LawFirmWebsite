@@ -5,9 +5,10 @@
    every sent form, and records WHICH PAGE it happened on. It changes nothing
    a visitor can see.
 
-   Why it exists: calls and texts were not being counted. The old onclick
-   handlers only fire when gtag() exists, which is true on about 30 pages.
-   Without a count there is no fair "before" to compare a new design with.
+   Why it exists: the tag manager already counts call taps (click_to_call),
+   but not texts, and it does not say where on the page a tap happened or which
+   language was showing. Compare lead_call with click_to_call as a cross-check;
+   never add the two together.
 
    Where the counts go:
      - Google Analytics 4, through the tag manager already on each page
@@ -23,6 +24,10 @@
    ========================================================================== */
 (function () {
   'use strict';
+
+  /** The site's Google Analytics property. Events must name it: pages get
+      Analytics through the tag manager, which drops events with no address. */
+  var ANALYTICS_ID = 'G-2MCJ8E0XS5';
 
   /** Sort a page into the groups used in the before/after report. */
   function pageType(path) {
@@ -45,7 +50,8 @@
       page_path: location.pathname,
       page_type: pageType(location.pathname),
       page_lang: (lang || document.documentElement.lang || 'en').slice(0, 2),
-      lead_place: place || 'page'
+      lead_place: place || 'page',
+      send_to: ANALYTICS_ID
     };
     try {
       // This is what gtag('event', ...) does internally. Using it directly
