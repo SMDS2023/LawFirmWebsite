@@ -27,6 +27,18 @@ document.addEventListener('alpine:init', () => {
         form.appendChild(input);
     }
 
+    // The lead service accepts exactly 10 digits. Phones often autofill a
+    // leading 1 ("+1 407..."), which used to be refused after pressing Send.
+    function tenDigits(raw) {
+        const digits = raw.replace(/\D/g, '');
+        return digits.length === 11 && digits[0] === '1' ? digits.slice(1) : digits;
+    }
+
+    // Long ad links used to be refused as well. Trim them instead.
+    function trim(value, max) {
+        return String(value || '').slice(0, max);
+    }
+
     function trackingPayload(component) {
         return {
             // The page the visitor sent the form from, and its language.
@@ -34,15 +46,15 @@ document.addEventListener('alpine:init', () => {
             page: window.location.pathname,
             lang: 'en',
             website: component.formData.website || '',
-            utm_source: component.utmData.utm_source || '',
-            utm_medium: component.utmData.utm_medium || '',
-            utm_campaign: component.utmData.utm_campaign || '',
-            utm_content: component.utmData.utm_content || '',
-            utm_term: component.utmData.utm_term || '',
-            gclid: component.utmData.gclid || '',
-            landing_page: component.utmData.landing_page || window.location.pathname,
-            referrer: document.referrer || '',
-            user_agent: navigator.userAgent || ''
+            utm_source: trim(component.utmData.utm_source, 200),
+            utm_medium: trim(component.utmData.utm_medium, 200),
+            utm_campaign: trim(component.utmData.utm_campaign, 200),
+            utm_content: trim(component.utmData.utm_content, 200),
+            utm_term: trim(component.utmData.utm_term, 200),
+            gclid: trim(component.utmData.gclid, 300),
+            landing_page: trim(component.utmData.landing_page || window.location.pathname, 500),
+            referrer: trim(document.referrer, 500),
+            user_agent: trim(navigator.userAgent, 512)
         };
     }
 
@@ -50,6 +62,8 @@ document.addEventListener('alpine:init', () => {
         // Form state
         formData: {
             name: '',
+            firstName: '',   // the service-area pages ask for first and last name
+            lastName: '',
             email: '',
             phone: '',
             caseType: '',
@@ -144,13 +158,13 @@ document.addEventListener('alpine:init', () => {
         },
 
         validatePhone() {
-            const digits = this.formData.phone.replace(/\D/g, '');
+            const digits = tenDigits(this.formData.phone);
             if (!this.formData.phone.trim()) {
                 this.errors.phone = 'Phone number is required';
                 return false;
             }
-            if (digits.length < 10) {
-                this.errors.phone = 'Phone number must be at least 10 digits';
+            if (digits.length !== 10) {
+                this.errors.phone = 'Phone number must be 10 digits';
                 return false;
             }
             this.errors.phone = '';
@@ -179,13 +193,44 @@ document.addEventListener('alpine:init', () => {
             return true;
         },
 
+        // The service-area pages have first and last name boxes and no case
+        // type menu. Fill in the two values the lead service needs, so those
+        // forms can be sent.
+        fillGaps() {
+            const split = this.$root.querySelector('[x-model="formData.firstName"]');
+            if (split) {
+                this.formData.name = (this.formData.firstName.trim() + ' ' + this.formData.lastName.trim()).trim();
+            }
+            if (!this.$root.querySelector('[x-model="formData.caseType"]')) {
+                this.formData.caseType = 'Other';
+            }
+        },
+
+        // Names the service-area pages use for the same things.
+        get isSubmitting() {
+            return this.submitting;
+        },
+        validateField(field) {
+            if (field === 'firstName' || field === 'lastName') {
+                this.errors[field] = this.formData[field].trim() ? '' : 'Name is required';
+                return !this.errors[field];
+            }
+            return this['validate' + field.charAt(0).toUpperCase() + field.slice(1)]();
+        },
+
         // Validate all fields
         validateAll() {
+            this.fillGaps();
             const nameValid = this.validateName();
             const emailValid = this.validateEmail();
             const phoneValid = this.validatePhone();
             const caseTypeValid = this.validateCaseType();
             const messageValid = this.validateMessage();
+
+            if (this.$root.querySelector('[x-model="formData.firstName"]')) {
+                this.validateField('firstName');
+                this.validateField('lastName');
+            }
 
             return nameValid && emailValid && phoneValid && caseTypeValid && messageValid;
         },
@@ -194,7 +239,7 @@ document.addEventListener('alpine:init', () => {
         get isValid() {
             return this.formData.name.trim().length >= 2 &&
                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.formData.email) &&
-                   this.formData.phone.replace(/\D/g, '').length >= 10 &&
+                   tenDigits(this.formData.phone).length === 10 &&
                    this.formData.caseType !== '' &&
                    this.formData.message.trim().length >= 10;
         },
@@ -236,7 +281,7 @@ document.addEventListener('alpine:init', () => {
                     body: JSON.stringify({
                         form: 'contact',
                         name: this.formData.name,
-                        phone: this.formData.phone,
+                        phone: tenDigits(this.formData.phone),
                         email: this.formData.email,
                         message: this.formData.message,
                         caseType: this.formData.caseType,
@@ -284,6 +329,8 @@ document.addEventListener('alpine:init', () => {
         resetForm() {
             this.formData = {
                 name: '',
+                firstName: '',
+                lastName: '',
                 email: '',
                 phone: '',
                 caseType: '',
@@ -386,13 +433,13 @@ document.addEventListener('alpine:init', () => {
         },
 
         validatePhone() {
-            const digits = this.formData.phone.replace(/\D/g, '');
+            const digits = tenDigits(this.formData.phone);
             if (!this.formData.phone.trim()) {
                 this.errors.phone = 'Phone number is required';
                 return false;
             }
-            if (digits.length < 10) {
-                this.errors.phone = 'Phone number must be at least 10 digits';
+            if (digits.length !== 10) {
+                this.errors.phone = 'Phone number must be 10 digits';
                 return false;
             }
             this.errors.phone = '';
@@ -449,7 +496,7 @@ document.addEventListener('alpine:init', () => {
                     body: JSON.stringify({
                         form: 'car',
                         name: this.formData.name,
-                        phone: this.formData.phone,
+                        phone: tenDigits(this.formData.phone),
                         caseType: this.formData.caseType || 'Other',
                         smsConsent: this.smsConsent,
                         ...trackingPayload(this)

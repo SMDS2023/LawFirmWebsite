@@ -32,8 +32,8 @@ PHONE = {"en": "407-500-7000", "es": "407-536-7508"}  # main line, Spanish line
 WORDS = {
     "sub": ("Free consultation with Lotter Law in Orlando.",
             "Consulta gratuita con Lotter Law en Orlando."),
-    "call": ("Call {}", "Llame al {}"),
-    "text": ("Text us", "Envíe texto"),
+    "call": ("Call {}", "Llame {}"),
+    "text": ("Text us", "Texto"),
     "name": ("Name", "Nombre"),
     "phone": ("Phone", "Teléfono"),
     # Same consent sentence the firm already uses on /car/.
@@ -183,6 +183,8 @@ def panel_html(rel: str, lang: str, panel_id: str = "ll-contact", place: str = "
     def links(make) -> str:
         return f'href="{escape(make(first))}" data-alt-href="{escape(make(other))}"'
 
+    # The inline version is the form alone, for a section lower down that
+    # already has its own heading and phone links.
     inline = " ll-inline" if place != "first_screen" else ""
     heading = "" if inline else (
         '<div class="ll-lead">'
@@ -190,15 +192,16 @@ def panel_html(rel: str, lang: str, panel_id: str = "ll-contact", place: str = "
         f'{both("sub", "p", """ class="ll-s" """.rstrip())}'
         f'{both("lang", "button", f""" type="button" class="ll-lang" lang="{langs[other]}" hidden""")}'
         "</div>\n")
+    buttons = "" if inline else (
+        '<div class="ll-now">'
+        f'<a class="ll-b ll-call" {links(tel)}>{ICON_CALL}{both("call", "span", fill=True)}</a>'
+        f'<a class="ll-b ll-text" {links(sms)}>{ICON_TEXT}{both("text", "span")}</a>'
+        "</div>\n")
     return (
         f'<section class="ll{inline}" id="{panel_id}" data-ll="{place}" data-lang="{lang}" lang="{lang}" '
         f'data-case="{topic[4]}" aria-label="{escape(WORDS["region"][first])}" data-nosnippet>\n'
         '<div class="ll-in">\n'
-        f'{heading}'
-        '<div class="ll-now">'
-        f'<a class="ll-b ll-call" {links(tel)}>{ICON_CALL}{both("call", "span", fill=True)}</a>'
-        f'<a class="ll-b ll-text" {links(sms)}>{ICON_TEXT}{both("text", "span")}</a>'
-        "</div>\n"
+        f'{heading}{buttons}'
         '<form class="ll-f" novalidate>'
         '<div class="ll-row">'
         f'<label class="ll-field">{both("name", "span")}<input type="text" name="name" autocomplete="name" required></label>'
@@ -218,7 +221,8 @@ MARK = "<!-- ll:{0} -->{1}<!-- /ll:{0} -->"
 
 
 def strip_old(html: str) -> str:
-    """Remove everything this tool wrote before."""
+    """Remove everything this tool wrote before. The inline form keeps its place."""
+    html = re.sub(r"<!-- ll:inline -->.*?<!-- /ll:inline -->", "<!--LL-INLINE-->", html, flags=re.S)
     return re.sub(r"\n?<!-- ll:([a-z]+) -->.*?<!-- /ll:\1 -->", "", html, flags=re.S)
 
 
@@ -231,6 +235,15 @@ def rebuild(rel: str, html: str, count_only: bool = False) -> str:
     html = strip_old(html)
     if rel in SKIP:
         return html
+    if not count_only:
+        # The landing pages' embedded Jotform becomes the firm's own short form,
+        # so those leads reach the same place and carry their page.
+        html = re.sub(r'<iframe\b[^>]*id="JotFormIFrame-[^>]*>\s*</iframe>', "<!--LL-INLINE-->", html)
+        # Helper scripts left behind by Jotform embeds.
+        html = re.sub(r"[ \t]*<script[^>]*for-form-embed-handler\.js[^>]*></script>\r?\n?", "", html)
+        html = re.sub(r"[ \t]*<script>\s*window\.jotformEmbedHandler\([^<]*</script>\r?\n?", "", html)
+    inline = panel_html(rel, page_lang(rel), "ll-contact-2", "page_form")
+    html = html.replace("<!--LL-INLINE-->", MARK.format("inline", "\n" + inline + "\n"))
     # 404.html is served at any depth, so it needs addresses from the root.
     up = "/" if rel == "404.html" else "../" * rel.count("/")
 
@@ -252,9 +265,9 @@ def rebuild(rel: str, html: str, count_only: bool = False) -> str:
     body = re.search(r"<body[^>]*>", html)
     if not body:
         raise ValueError(f"{rel}: no <body>")
-    # Straight after the site header. Pages without one: top of the body,
-    # after the tag manager's noscript block.
-    header = re.search(r"</header>", html[body.end():])
+    # Straight after the site header (or menu). Pages without one: top of the
+    # body, after the tag manager's noscript block.
+    header = re.search(r"</header>", html[body.end():]) or re.search(r"</nav>", html[body.end():])
     first_title = re.search(r"<h1", html[body.end():])
     if header and (not first_title or header.start() < first_title.start()):
         at = body.end() + header.end()
