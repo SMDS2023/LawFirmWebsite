@@ -233,7 +233,7 @@ def page_lang(rel: str) -> str:
 def rebuild(rel: str, html: str, count_only: bool = False) -> str:
     """Return the page with an up-to-date counter and panel."""
     html = strip_old(html)
-    if rel in SKIP:
+    if rel in SKIP or rel.startswith(SKIP_FOLDERS):
         return html
     if not count_only:
         # The landing pages' embedded Jotform becomes the firm's own short form,
@@ -280,7 +280,8 @@ def rebuild(rel: str, html: str, count_only: bool = False) -> str:
 
 def all_pages() -> list[str]:
     return sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")
-                  if not {".git", "node_modules", "output"} & set(p.relative_to(ROOT).parts))
+                  if not {".git", "node_modules", "output"} & set(p.relative_to(ROOT).parts)
+                  and not p.relative_to(ROOT).as_posix().startswith(SKIP_FOLDERS))
 
 
 def main() -> int:
