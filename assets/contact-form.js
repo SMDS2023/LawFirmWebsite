@@ -29,6 +29,10 @@ document.addEventListener('alpine:init', () => {
 
     function trackingPayload(component) {
         return {
+            // The page the visitor sent the form from, and its language.
+            // landing_page (below) is only the first page of the visit.
+            page: window.location.pathname,
+            lang: 'en',
             website: component.formData.website || '',
             utm_source: component.utmData.utm_source || '',
             utm_medium: component.utmData.utm_medium || '',
@@ -247,6 +251,8 @@ document.addEventListener('alpine:init', () => {
                     this.showSuccess = true;
 
                     // Track in GTM with UTM attribution
+                    // Count the lead with its page (assets/ll-track.js).
+                    if (window.llTrack) window.llTrack('lead_form', 'page_form', 'en');
                     if (window.dataLayer) {
                         window.dataLayer.push({
                             'event': 'form_submission',
@@ -453,6 +459,8 @@ document.addEventListener('alpine:init', () => {
 
                 if (response.ok && result.ok) {
                     this.showSuccess = true;
+                    // Count the lead with its page (assets/ll-track.js).
+                    if (window.llTrack) window.llTrack('lead_form', 'page_form', 'en');
                     if (window.dataLayer) {
                         window.dataLayer.push({
                             'event': 'form_submission',

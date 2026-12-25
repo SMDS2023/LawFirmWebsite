@@ -39,6 +39,7 @@
             'page_path': '/go/dui-case-report/'
         });
     </script>
+<!-- ll:head --><script defer src="../../assets/ll-track.js"></script><!-- /ll:head -->
 </head>
 <body class="bg-gray-50 text-gray-800">
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52LMX48G"
@@ -596,6 +597,8 @@
             form.reset();
             submitButton.disabled = false;
             submitButton.textContent = originalButtonText;
+            // Count the lead with its page (assets/ll-track.js).
+            if (window.llTrack) window.llTrack('lead_form', 'private_report');
             window.dataLayer = window.dataLayer || [];
             window.dataLayer.push({
                 event: 'private_report_form_submit',
