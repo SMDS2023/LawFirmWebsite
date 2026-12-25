@@ -144,10 +144,12 @@
   .scrolling-banner { position: static !important; }
 
   /* Older content that was wider than a phone and made the page slide
-     sideways: page-number buttons wrap and long addresses break. */
+     sideways: page-number buttons wrap, long addresses break, and embedded videos
+     fit the smallest phones. */
   #pagination-nav { flex-wrap: wrap; }
   #pagination-nav #page-numbers { flex-wrap: wrap; justify-content: center; }
   body { overflow-wrap: break-word; }
+  iframe { max-width: 100%; }
 
   /* A shorter header leaves room for the panel and the page title. */
   .header-logo { height: 40px !important; }
