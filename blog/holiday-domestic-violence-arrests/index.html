@@ -43,6 +43,9 @@
 <script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 <!-- Site Styles -->
 <link href="../../styles.css" rel="stylesheet"/>
+<!-- Article media: parallax hero and section windows -->
+<link rel="stylesheet" href="/assets/blog-media.css">
+<script defer src="/assets/blog-media.js"></script>
 
 <!-- Schema.org Article -->
 <script type="application/ld+json">
@@ -164,9 +167,9 @@
 </div>
 </nav>
 <main class="py-12 md:py-16">
-<article class="container mx-auto px-6 max-w-3xl">
+<article class="container mx-auto px-6 max-w-4xl">
 <!-- Opening: title, the short answer, one call button -->
-<header class="mb-12">
+<header class="mb-8">
 <div class="flex gap-2 mb-4">
 <a class="inline-block bg-red-100 text-red-800 text-sm font-semibold px-3 py-1 rounded-full hover:bg-red-200" href="../category/domestic-violence.html">Domestic Violence</a>
 <a class="inline-block bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full hover:bg-blue-200" href="../category/guides.html">Legal Guide</a>
@@ -174,7 +177,17 @@
 <h1 class="text-4xl md:text-5xl font-hero-heading font-bold text-blue-800 mb-4">
                     Arrested for Domestic Violence Over the Holidays? Here's What to Expect
                 </h1>
-<p class="text-gray-500 text-sm mb-8">Published on <time datetime="2025-12-27">December 27, 2025</time></p>
+<p class="text-gray-500 text-sm">Published on <time datetime="2025-12-27">December 27, 2025</time></p>
+</header>
+<!-- Hero Image -->
+<figure data-ll-rendered data-ll-scene="parallax">
+<div data-ll-track><div data-ll-window>
+<img src="/assets/blog/help-family-member-find-criminal-lawyer-orlando-hero.jpg" alt="The Orange County Courthouse in downtown Orlando with a holiday wreath over the entrance" class="w-full rounded-lg shadow-md" width="1920" height="1080">
+<img data-ll-logo src="/assets/Lotter-Law-logo-02.jpg" alt="" width="1784" height="544">
+</div></div>
+<figcaption class="text-sm text-gray-500 mt-2 text-center">The Orange County Courthouse in downtown Orlando.</figcaption>
+</figure>
+<div class="mt-8 mb-12">
 <p class="text-xl text-gray-700 leading-relaxed mb-4">
                         You will still see a judge within 24 hours of your arrest, even on a holiday. Almost everything after that, including bond reduction hearings and changes to a no-contact order, waits until court reopens.
                     </p>
@@ -184,14 +197,13 @@
 <a class="inline-block bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-8 rounded-lg text-xl transition duration-300" href="tel:407-500-7000">
                         Call 407-500-7000
                     </a>
-</header>
+</div>
 <div class="prose prose-lg max-w-none">
 <!-- Court Schedule Section: update the season and dates each December -->
 <section class="mb-12">
-<!-- Section break: courthouse photo with the heading as real text beneath it -->
-<div class="not-prose rounded-lg overflow-hidden mb-6">
-<img alt="The Orange County Courthouse in downtown Orlando with a holiday wreath over the entrance" class="w-full aspect-[4/3] md:aspect-[2/1] object-cover object-bottom" height="1080" loading="lazy" src="../../assets/blog/help-family-member-find-criminal-lawyer-orlando-hero.jpg" width="1920"/>
-<h2 class="bg-blue-900 text-white text-2xl md:text-3xl font-bold px-6 py-5">The 9th Circuit Holiday Schedule: When Courts Close</h2>
+<div data-ll-section id="section-window-1" style="--ll-focus:30%">
+<img src="/assets/blog/labor-day-weekend-arrest-court-closed-florida-hero.jpg" alt="" loading="lazy" decoding="async">
+<h2 class="text-3xl font-bold text-blue-800 mb-6"><span>The 9th Circuit Holiday Schedule: When Courts Close</span></h2>
 </div>
 <p class="text-lg text-gray-700 mb-4">
                         Orange and Osceola County courts follow the 9th Judicial Circuit holiday schedule. For Christmas and New Year's 2026-27:
@@ -315,7 +327,10 @@
 </section>
 <!-- DV-Specific Complications -->
 <section class="mb-12">
-<h2 class="text-3xl font-bold text-blue-800 mb-6">DV-Specific Complications During the Holidays</h2>
+<div data-ll-section id="section-window-2" style="--ll-focus:45%">
+<img src="/assets/blog/domestic-violence-defense-guide-hero.jpg" alt="" loading="lazy" decoding="async">
+<h2 class="text-3xl font-bold text-blue-800 mb-6"><span>DV-Specific Complications During the Holidays</span></h2>
+</div>
 <p class="text-lg text-gray-700 mb-4">
                         In Orange County, 52 domestic violence charges were filed in the week ending December 28, 2025, and domestic battery was the #1 charge. These cases have unique complications that become worse during court closures:
                     </p>
